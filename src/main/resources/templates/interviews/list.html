@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head}">
+    <title>面试管理</title>
+</head>
+<body>
+    <nav th:replace="~{layout :: nav}"></nav>
+    <th:block th:fragment="content">
+        <div class="container mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3><i class="bi bi-calendar-check"></i> 面试管理</h3>
+                <a sec:authorize="hasAnyRole('HR','ADMIN')" href="/interviews/schedule" class="btn btn-primary"><i class="bi bi-plus-circle"></i> 安排面试</a>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" th:if="${interviews != null and !interviews.isEmpty()}">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>申请ID</th>
+                                    <th>学生</th>
+                                    <th>岗位</th>
+                                    <th>面试官</th>
+                                    <th>类型</th>
+                                    <th>时间</th>
+                                    <th>地点</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="iv : ${interviews}">
+                                    <td th:text="${iv.id}">1</td>
+                                    <td th:text="${iv.application.id}">1</td>
+                                    <td th:text="${iv.application.student.name}">学生</td>
+                                    <td th:text="${iv.application.job.title}">岗位</td>
+                                    <td th:text="${iv.interviewer}">面试官</td>
+                                    <td th:text="${iv.interviewType}">类型</td>
+                                    <td th:text="${#temporals.format(iv.scheduledTime, 'yyyy-MM-dd HH:mm')}">时间</td>
+                                    <td th:text="${iv.location}">地点</td>
+                                    <td>
+                                        <span class="badge badge-status" th:classappend="${iv.status == 'SCHEDULED'} ? 'bg-info' : (${iv.status == 'PASSED'} ? 'bg-success' : 'bg-danger')" th:text="${iv.status}">状态</span>
+                                    </td>
+                                    <td>
+                                        <form th:action="@{/interviews/{id}/status(id=${iv.id})}" method="post" class="d-inline" sec:authorize="hasAnyRole('HR','ADMIN')">
+                                            <select name="status" class="form-select form-select-sm d-inline-block w-auto" onchange="this.form.submit()">
+                                                <option value="">更新</option>
+                                                <option value="PASSED">通过</option>
+                                                <option value="REJECTED">不通过</option>
+                                                <option value="CANCELLED">取消</option>
+                                            </select>
+                                        </form>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="empty-state" th:if="${interviews == null or interviews.isEmpty()}">
+                            <i class="bi bi-calendar-check"></i>
+                            <p>暂无面试安排</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </th:block>
+    <footer th:replace="~{layout :: footer}"></footer>
+    <script th:replace="~{layout :: scripts}"></script>
+</body>
+</html>

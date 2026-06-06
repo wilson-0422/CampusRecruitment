@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head}">
+    <title th:text="${job.title}">岗位详情</title>
+</head>
+<body>
+    <nav th:replace="~{layout :: nav}"></nav>
+    <th:block th:fragment="content">
+        <div class="container mt-4">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="company-logo me-3" style="width:80px;height:80px;font-size:2rem;" th:text="${job.company.name.substring(0,1)}">B</div>
+                                <div>
+                                    <h3 th:text="${job.title}">岗位名称</h3>
+                                    <p class="mb-1"><a th:href="@{/companies/{id}(id=${job.company.id})}" th:text="${job.company.name}">公司名称</a></p>
+                                    <span class="badge" th:classappend="${job.status == 'OPEN'} ? 'bg-success' : 'bg-warning'" th:text="${job.status == 'OPEN'} ? '在招' : '关闭'">状态</span>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>部门：</strong><span th:text="${job.department}">-</span></div>
+                                <div class="col-md-4"><strong>类别：</strong><span th:text="${job.category}">-</span></div>
+                                <div class="col-md-4"><strong>地点：</strong><span th:text="${job.location}">-</span></div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>学历：</strong><span th:text="${job.education}">-</span></div>
+                                <div class="col-md-4"><strong>招聘人数：</strong><span th:text="${job.headcount}">0</span>人</div>
+                                <div class="col-md-4"><strong>薪资：</strong><span class="salary" th:text="${job.salaryMin + ' - ' + job.salaryMax + ' 元/月'}">-</span></div>
+                            </div>
+                            <hr>
+                            <h5>岗位描述</h5>
+                            <p style="white-space:pre-wrap;" th:text="${job.description}">描述</p>
+                            <h5>岗位要求</h5>
+                            <p style="white-space:pre-wrap;" th:text="${job.requirement}">要求</p>
+                            <div class="mt-4">
+                                <a th:href="@{/applications/apply/{id}(id=${job.id})}" class="btn btn-success btn-lg"><i class="bi bi-send"></i> 立即投递</a>
+                                <a sec:authorize="hasAnyRole('HR','ADMIN')" th:href="@{/jobs/edit/{id}(id=${job.id})}" class="btn btn-outline-primary ms-2">编辑</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card mb-3">
+                        <div class="card-header"><strong><i class="bi bi-buildings"></i> 公司信息</strong></div>
+                        <div class="card-body">
+                            <h5 th:text="${job.company.name}">公司名称</h5>
+                            <p class="mb-1"><small>行业：</small><span th:text="${job.company.industry}">-</span></p>
+                            <p class="mb-1"><small>规模：</small><span th:text="${job.company.scale}">-</span></p>
+                            <p class="mb-1"><small>地址：</small><span th:text="${job.company.address}">-</span></p>
+                            <a th:href="@{/companies/{id}(id=${job.company.id})}" class="btn btn-outline-primary btn-sm">查看公司主页</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </th:block>
+    <footer th:replace="~{layout :: footer}"></footer>
+    <script th:replace="~{layout :: scripts}"></script>
+</body>
+</html>

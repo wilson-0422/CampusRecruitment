@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}">
+    <title>安排面试</title>
+</head>
+<body>
+    <nav th:replace="~{layout :: nav}"></nav>
+    <th:block th:fragment="content">
+        <div class="container mt-4">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white"><h4 class="mb-0"><i class="bi bi-calendar-plus"></i> 安排面试</h4></div>
+                        <div class="card-body p-4">
+                            <form th:action="@{/interviews}" th:object="${interviewDTO}" method="post">
+                                <div class="mb-3">
+                                    <label class="form-label">申请 <span class="text-danger">*</span></label>
+                                    <select th:field="*{applicationId}" class="form-select" required>
+                                        <option value="">请选择申请</option>
+                                        <option th:each="app : ${applications}" th:value="${app.id}" th:text="${app.id + ' - ' + app.student.name + ' - ' + app.job.title}">申请</option>
+                                    </select>
+                                    <div th:if="${#fields.hasErrors('applicationId')}" th:errors="*{applicationId}" class="text-danger small"></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">面试官</label>
+                                        <input type="text" th:field="*{interviewer}" class="form-control">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">面试类型 <span class="text-danger">*</span></label>
+                                        <select th:field="*{interviewType}" class="form-select" required>
+                                            <option value="">请选择</option>
+                                            <option value="视频面试">视频面试</option>
+                                            <option value="现场面试">现场面试</option>
+                                            <option value="电话面试">电话面试</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">面试时间 <span class="text-danger">*</span></label>
+                                    <input type="datetime-local" th:field="*{scheduledTime}" class="form-control" required>
+                                    <div th:if="${#fields.hasErrors('scheduledTime')}" th:errors="*{scheduledTime}" class="text-danger small"></div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">面试地点</label>
+                                    <input type="text" th:field="*{location}" class="form-control" placeholder="如：腾讯会议 或 公司面试室">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">面试说明</label>
+                                    <textarea th:field="*{description}" class="form-control" rows="3" placeholder="面试注意事项等"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> 安排面试</button>
+                                <a href="/interviews" class="btn btn-outline-secondary ms-2">取消</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </th:block>
+    <footer th:replace="~{layout :: footer}"></footer>
+    <script th:replace="~{layout :: scripts}"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head}">
+    <title>Offer管理</title>
+</head>
+<body>
+    <nav th:replace="~{layout :: nav}"></nav>
+    <th:block th:fragment="content">
+        <div class="container mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3><i class="bi bi-envelope-check"></i> Offer管理</h3>
+                <a sec:authorize="hasAnyRole('HR','ADMIN')" href="/offers/create" class="btn btn-primary"><i class="bi bi-plus-circle"></i> 发放Offer</a>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" th:if="${offers != null and !offers.isEmpty()}">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>学生</th>
+                                    <th>岗位</th>
+                                    <th>公司</th>
+                                    <th>薪资</th>
+                                    <th>入职时间</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="offer : ${offers}">
+                                    <td th:text="${offer.id}">1</td>
+                                    <td th:text="${offer.application.student.name}">学生</td>
+                                    <td th:text="${offer.position}">岗位</td>
+                                    <td th:text="${offer.application.job.company.name}">公司</td>
+                                    <td class="salary" th:text="${offer.salary + ' 元/月'}">薪资</td>
+                                    <td th:text="${offer.startDate}">日期</td>
+                                    <td>
+                                        <span class="badge badge-status" th:classappend="${offer.status == 'SENT'} ? 'bg-info' : (${offer.status == 'ACCEPTED'} ? 'bg-success' : 'bg-danger')" th:text="${offer.status}">状态</span>
+                                    </td>
+                                    <td>
+                                        <form th:action="@{/offers/{id}/status(id=${offer.id})}" method="post" class="d-inline" sec:authorize="hasAnyRole('HR','ADMIN')">
+                                            <select name="status" class="form-select form-select-sm d-inline-block w-auto" onchange="this.form.submit()">
+                                                <option value="">更新</option>
+                                                <option value="ACCEPTED">已接受</option>
+                                                <option value="REJECTED">已拒绝</option>
+                                                <option value="EXPIRED">已过期</option>
+                                            </select>
+                                        </form>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="empty-state" th:if="${offers == null or offers.isEmpty()}">
+                            <i class="bi bi-envelope-check"></i>
+                            <p>暂无Offer记录</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4" th:if="${offerDTO != null}">
+                <div class="card-header"><strong><i class="bi bi-send-check"></i> 发放Offer</strong></div>
+                <div class="card-body">
+                    <form th:action="@{/offers}" th:object="${offerDTO}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">申请 <span class="text-danger">*</span></label>
+                            <select th:field="*{applicationId}" class="form-select" required>
+                                <option value="">请选择</option>
+                                <option th:each="app : ${applications}" th:value="${app.id}" th:text="${app.id + ' - ' + app.student.name + ' - ' + app.job.title}">申请</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">薪资</label>
+                                <input type="number" th:field="*{salary}" class="form-control" step="0.01">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">岗位名称</label>
+                                <input type="text" th:field="*{position}" class="form-control">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">部门</label>
+                                <input type="text" th:field="*{department}" class="form-control">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">入职日期</label>
+                                <input type="date" th:field="*{startDate}" class="form-control">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">说明</label>
+                            <textarea th:field="*{description}" class="form-control" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success"><i class="bi bi-send"></i> 发放Offer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </th:block>
+    <footer th:replace="~{layout :: footer}"></footer>
+    <script th:replace="~{layout :: scripts}"></script>
+</body>
+</html>

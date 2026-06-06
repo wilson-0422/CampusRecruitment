@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head}">
+    <title>企业列表</title>
+</head>
+<body>
+    <nav th:replace="~{layout :: nav}"></nav>
+    <th:block th:fragment="content">
+        <div class="container mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3><i class="bi bi-buildings"></i> 企业列表</h3>
+                <a sec:authorize="hasAnyRole('HR','ADMIN')" href="/companies/create" class="btn btn-primary"><i class="bi bi-plus-circle"></i> 注册企业</a>
+            </div>
+            <div class="row" th:if="${companies != null and !companies.isEmpty()}">
+                <div class="col-md-4 mb-4" th:each="company : ${companies}">
+                    <div class="card job-card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="company-logo me-3" th:text="${company.name.substring(0,1)}">B</div>
+                                <div>
+                                    <h5 class="card-title mb-0"><a th:href="@{/companies/{id}(id=${company.id})}" class="text-decoration-none" th:text="${company.name}">公司名称</a></h5>
+                                    <small class="text-muted" th:text="${company.industry}">行业</small>
+                                </div>
+                            </div>
+                            <p class="mb-1"><small><i class="bi bi-people"></i> 规模：</small><span th:text="${company.scale}">-</span></p>
+                            <p class="mb-1"><small><i class="bi bi-geo-alt"></i> 地址：</small><span th:text="${company.address}">-</span></p>
+                            <p class="text-muted small" th:text="${#strings.abbreviate(company.description, 60)}">描述</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="empty-state" th:if="${companies == null or companies.isEmpty()}">
+                <i class="bi bi-buildings"></i>
+                <p>暂无入驻企业</p>
+            </div>
+        </div>
+    </th:block>
+    <footer th:replace="~{layout :: footer}"></footer>
+    <script th:replace="~{layout :: scripts}"></script>
+</body>
+</html>

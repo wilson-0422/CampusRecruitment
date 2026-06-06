@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head}">
+    <title>个人中心</title>
+</head>
+<body>
+    <nav th:replace="~{layout :: nav}"></nav>
+    <th:block th:fragment="content">
+        <div class="container mt-4">
+            <h3 class="mb-4"><i class="bi bi-person"></i> 学生档案</h3>
+            <div class="row" th:if="${students != null and !students.isEmpty()}">
+                <div class="col-md-4 mb-4" th:each="student : ${students}">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3" style="width:80px;height:80px;font-size:2rem;" th:text="${student.name.substring(0,1)}">张</div>
+                            <h4 th:text="${student.name}">学生姓名</h4>
+                            <p class="text-muted" th:text="${student.studentNo}">学号</p>
+                            <hr>
+                            <p class="mb-1"><small><i class="bi bi-mortarboard"></i> </small><span th:text="${student.university}">学校</span></p>
+                            <p class="mb-1"><small><i class="bi bi-book"></i> </small><span th:text="${student.major}">专业</span> | <span th:text="${student.education}">学历</span></p>
+                            <p class="mb-1"><small><i class="bi bi-calendar"></i> 毕业年份：</small><span th:text="${student.graduationYear}">2024</span></p>
+                            <p class="mb-1"><small><i class="bi bi-envelope"></i> </small><span th:text="${student.email}">邮箱</span></p>
+                            <span class="badge" th:classappend="${student.status == 'SEEKING'} ? 'bg-success' : 'bg-secondary'" th:text="${student.status == 'SEEKING'} ? '求职中' : '就职'">状态</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="empty-state" th:if="${students == null or students.isEmpty()}">
+                <i class="bi bi-people"></i>
+                <p>暂无学生信息</p>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header"><strong><i class="bi bi-file-earmark-text"></i> 简历管理</strong></div>
+                <div class="card-body">
+                    <div th:if="${resumes != null and !resumes.isEmpty()}">
+                        <div class="border-bottom pb-3 mb-3" th:each="resume : ${resumes}">
+                            <h5 th:text="${resume.fileName}">文件名</h5>
+                            <p class="text-muted" th:text="${#strings.abbreviate(resume.content, 200)}">内容</p>
+                            <small>更新于: <span th:text="${resume.updateTime}">时间</span></small>
+                        </div>
+                    </div>
+                    <form th:action="@{/resumes}" th:object="${resume != null ? resume : new com.recruit.model.Resume()}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">简历文件名</label>
+                            <input type="text" th:field="*{fileName}" class="form-control" placeholder="简历文件名">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">简历内容</label>
+                            <textarea th:field="*{content}" class="form-control" rows="6" placeholder="输入简历内容"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> 保存简历</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </th:block>
+    <footer th:replace="~{layout :: footer}"></footer>
+    <script th:replace="~{layout :: scripts}"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head}">
+    <title>投递管理</title>
+</head>
+<body>
+    <nav th:replace="~{layout :: nav}"></nav>
+    <th:block th:fragment="content">
+        <div class="container mt-4">
+            <h3 class="mb-4"><i class="bi bi-file-text"></i> 投递管理</h3>
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" th:if="${applications != null and !applications.isEmpty()}">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>岗位</th>
+                                    <th>公司</th>
+                                    <th>学生</th>
+                                    <th>投递时间</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="app : ${applications}">
+                                    <td th:text="${app.id}">1</td>
+                                    <td><a th:href="@{/jobs/{id}(id=${app.job.id})}" th:text="${app.job.title}">岗位</a></td>
+                                    <td th:text="${app.job.company.name}">公司</td>
+                                    <td th:text="${app.student.name}">学生</td>
+                                    <td th:text="${#temporals.format(app.applyTime, 'yyyy-MM-dd HH:mm')}">时间</td>
+                                    <td>
+                                        <span class="badge badge-status" th:classappend="${app.status == 'SUBMITTED'} ? 'bg-warning' : (${app.status == 'INTERVIEWING'} ? 'bg-info' : (${app.status == 'OFFERED'} ? 'bg-success' : (${app.status == 'HIRED'} ? 'bg-primary' : 'bg-secondary')))" th:text="${app.status}">状态</span>
+                                    </td>
+                                    <td>
+                                        <a th:href="@{/applications/{id}(id=${app.id})}" class="btn btn-sm btn-outline-primary">详情</a>
+                                        <form th:action="@{/applications/{id}/status(id=${app.id})}" method="post" class="d-inline" sec:authorize="hasAnyRole('HR','ADMIN')">
+                                            <select name="status" class="form-select form-select-sm d-inline-block w-auto" onchange="this.form.submit()">
+                                                <option value="">更新状态</option>
+                                                <option value="REVIEWING">审核中</option>
+                                                <option value="INTERVIEWING">面试中</option>
+                                                <option value="OFFERED">已发Offer</option>
+                                                <option value="REJECTED">已拒绝</option>
+                                            </select>
+                                        </form>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="empty-state" th:if="${applications == null or applications.isEmpty()}">
+                            <i class="bi bi-file-text"></i>
+                            <p>暂无投递记录</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </th:block>
+    <footer th:replace="~{layout :: footer}"></footer>
+    <script th:replace="~{layout :: scripts}"></script>
+</body>
+</html>

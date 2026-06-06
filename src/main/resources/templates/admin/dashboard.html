@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}">
+    <title>管理后台</title>
+</head>
+<body>
+    <nav th:replace="~{layout :: nav}"></nav>
+    <th:block th:fragment="content">
+        <div class="container mt-4">
+            <h3 class="mb-4"><i class="bi bi-speedometer2"></i> 管理后台</h3>
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="stat-card card bg-primary text-white">
+                        <div class="card-body"><div class="number" th:text="${companyCount}">0</div><div class="label text-white-50">企业</div></div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card card bg-success text-white">
+                        <div class="card-body"><div class="number" th:text="${jobCount}">0</div><div class="label text-white-50">岗位</div></div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card card bg-info text-white">
+                        <div class="card-body"><div class="number" th:text="${applicationCount}">0</div><div class="label text-white-50">申请</div></div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card card bg-warning text-white">
+                        <div class="card-body"><div class="number" th:text="${offerCount}">0</div><div class="label text-white-50">Offer</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header"><strong><i class="bi bi-buildings"></i> 企业列表</strong></div>
+                        <div class="card-body">
+                            <table class="table table-sm" th:if="${companies != null and !companies.isEmpty()}">
+                                <thead><tr><th>名称</th><th>行业</th><th>状态</th></tr></thead>
+                                <tbody>
+                                    <tr th:each="c : ${companies}">
+                                        <td th:text="${c.name}">名称</td>
+                                        <td th:text="${c.industry}">行业</td>
+                                        <td><span class="badge" th:classappend="${c.status == 'ACTIVE'} ? 'bg-success' : 'bg-secondary'" th:text="${c.status}">状态</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header"><strong><i class="bi bi-briefcase"></i> 岗位列表</strong></div>
+                        <div class="card-body">
+                            <table class="table table-sm" th:if="${jobs != null and !jobs.isEmpty()}">
+                                <thead><tr><th>名称</th><th>公司</th><th>状态</th></tr></thead>
+                                <tbody>
+                                    <tr th:each="j : ${jobs}">
+                                        <td th:text="${j.title}">名称</td>
+                                        <td th:text="${j.company.name}">公司</td>
+                                        <td><span class="badge" th:classappend="${j.status == 'OPEN'} ? 'bg-success' : 'bg-warning'" th:text="${j.status}">状态</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><strong><i class="bi bi-file-text"></i> 最近申请</strong></div>
+                <div class="card-body">
+                    <table class="table table-sm" th:if="${applications != null and !applications.isEmpty()}">
+                        <thead><tr><th>学生</th><th>岗位</th><th>公司</th><th>状态</th></tr></thead>
+                        <tbody>
+                            <tr th:each="a : ${applications}">
+                                <td th:text="${a.student.name}">学生</td>
+                                <td th:text="${a.job.title}">岗位</td>
+                                <td th:text="${a.job.company.name}">公司</td>
+                                <td><span class="badge badge-status bg-warning" th:text="${a.status}">状态</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </th:block>
+    <footer th:replace="~{layout :: footer}"></footer>
+    <script th:replace="~{layout :: scripts}"></script>
+</body>
+</html>

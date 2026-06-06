@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head}">
+    <title>招聘岗位</title>
+</head>
+<body>
+    <nav th:replace="~{layout :: nav}"></nav>
+    <th:block th:fragment="content">
+        <div class="container mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3><i class="bi bi-briefcase"></i> 招聘岗位</h3>
+                <a sec:authorize="hasAnyRole('HR','ADMIN')" href="/jobs/create" class="btn btn-primary"><i class="bi bi-plus-circle"></i> 发布岗位</a>
+            </div>
+            <div class="card mb-4" th:if="${jobs != null and !jobs.isEmpty()}">
+                <div class="card-body">
+                    <form th:action="@{/jobs}" method="get" class="row g-3">
+                        <div class="col-md-4">
+                            <input type="text" name="keyword" class="form-control" placeholder="搜索岗位名称" th:value="${keyword}">
+                        </div>
+                        <div class="col-md-3">
+                            <select name="category" class="form-select">
+                                <option value="">岗位类别</option>
+                                <option value="技术研发" th:selected="${category == '技术研发'}">技术研发</option>
+                                <option value="人工智能" th:selected="${category == '人工智能'}">人工智能</option>
+                                <option value="产品运营" th:selected="${category == '产品运营'}">产品运营</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" name="location" class="form-control" placeholder="工作地点" th:value="${location}">
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-outline-primary w-100">搜索</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="row" th:if="${jobs != null and !jobs.isEmpty()}">
+                <div class="col-md-6 mb-4" th:each="job : ${jobs}">
+                    <div class="card job-card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="company-logo me-3" th:text="${job.company.name.substring(0,1)}">B</div>
+                                <div>
+                                    <h5 class="card-title mb-0"><a th:href="@{/jobs/{id}(id=${job.id})}" class="text-decoration-none" th:text="${job.title}">岗位名称</a></h5>
+                                    <small class="text-muted" th:text="${job.company.name}">公司名称</small>
+                                </div>
+                            </div>
+                            <p class="card-text">
+                                <span class="badge bg-info me-1" th:text="${job.location}">地点</span>
+                                <span class="badge bg-secondary me-1" th:text="${job.education}">学历</span>
+                                <span class="badge" th:classappend="${job.status == 'OPEN'} ? 'bg-success' : 'bg-warning'" th:text="${job.status == 'OPEN'} ? '在招' : '关闭'">状态</span>
+                            </p>
+                            <p class="salary" th:if="${job.salaryMin != null}">
+                                <span th:text="${job.salaryMin}">0</span> - <span th:text="${job.salaryMax}">0</span> 元/月
+                            </p>
+                            <p class="text-muted small" th:text="${#strings.abbreviate(job.description, 80)}">描述</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted" th:text="${'发布于: ' + job.publishDate}">日期</small>
+                                <a th:href="@{/applications/apply/{id}(id=${job.id})}" class="btn btn-outline-success btn-sm">立即投递</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="empty-state" th:if="${jobs == null or jobs.isEmpty()}">
+                <i class="bi bi-briefcase"></i>
+                <p>暂无招聘岗位</p>
+            </div>
+        </div>
+    </th:block>
+    <footer th:replace="~{layout :: footer}"></footer>
+    <script th:replace="~{layout :: scripts}"></script>
+</body>
+</html>

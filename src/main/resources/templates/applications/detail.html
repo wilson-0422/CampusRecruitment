@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head}">
+    <title>投递详情</title>
+</head>
+<body>
+    <nav th:replace="~{layout :: nav}"></nav>
+    <th:block th:fragment="content">
+        <div class="container mt-4">
+            <div class="row" th:if="${application != null}">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header"><strong>投递详情</strong></div>
+                        <div class="card-body">
+                            <p><strong>岗位：</strong><a th:href="@{/jobs/{id}(id=${application.job.id})}" th:text="${application.job.title}">岗位</a></p>
+                            <p><strong>公司：</strong><span th:text="${application.job.company.name}">公司</span></p>
+                            <p><strong>学生：</strong><span th:text="${application.student.name}">学生</span></p>
+                            <p><strong>学校：</strong><span th:text="${application.student.university}">学校</span></p>
+                            <p><strong>专业：</strong><span th:text="${application.student.major}">专业</span></p>
+                            <p><strong>投递时间：</strong><span th:text="${#temporals.format(application.applyTime, 'yyyy-MM-dd HH:mm:ss')}">时间</span></p>
+                            <p><strong>状态：</strong>
+                                <span class="badge badge-status" th:classappend="${application.status == 'SUBMITTED'} ? 'bg-warning' : (${application.status == 'INTERVIEWING'} ? 'bg-info' : (${application.status == 'OFFERED'} ? 'bg-success' : (${application.status == 'HIRED'} ? 'bg-primary' : 'bg-secondary')))" th:text="${application.status}">状态</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card mb-3" th:if="${application.resume != null}">
+                        <div class="card-header"><strong>简历信息</strong></div>
+                        <div class="card-body">
+                            <h6 th:text="${application.resume.fileName}">文件名</h6>
+                            <p class="text-muted" th:text="${#strings.abbreviate(application.resume.content, 300)}">内容</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4" th:if="${job != null}">
+                <div class="card-header"><strong><i class="bi bi-send"></i> 投递申请</strong></div>
+                <div class="card-body">
+                    <form th:action="@{/applications/apply}" method="post">
+                        <input type="hidden" name="jobId" th:value="${job.id}">
+                        <div class="mb-3">
+                            <label class="form-label">选择学生</label>
+                            <select name="studentId" class="form-select" required>
+                                <option value="">请选择</option>
+                                <option th:each="s : ${students}" th:value="${s.id}" th:text="${s.name + ' - ' + s.university}">学生</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">选择简历</label>
+                            <select name="resumeId" class="form-select" required>
+                                <option value="">请选择</option>
+                                <option th:each="r : ${students != null ? students[0]?.resumes : {}}" th:value="${r.id}" th:text="${r.fileName}">简历</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success"><i class="bi bi-send"></i> 确认投递</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </th:block>
+    <footer th:replace="~{layout :: footer}"></footer>
+    <script th:replace="~{layout :: scripts}"></script>
+</body>
+</html>

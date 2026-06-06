@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head}">
+    <title>校园招聘管理系统</title>
+</head>
+<body>
+    <nav th:replace="~{layout :: nav}"></nav>
+    <th:block th:fragment="content">
+        <div class="hero">
+            <div class="container text-center">
+                <h1 class="display-4 mb-3">校园招聘管理系统</h1>
+                <p class="lead mb-4">连接优秀企业与顶尖人才，开启你的职业之路</p>
+                <a href="/jobs" class="btn btn-light btn-lg px-5"><i class="bi bi-search"></i> 浏览岗位</a>
+            </div>
+        </div>
+
+        <div class="container mt-4">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="stat-card card">
+                        <div class="card-body">
+                            <div class="number text-primary" th:text="${companyCount}">0</div>
+                            <div class="label">入驻企业</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card card">
+                        <div class="card-body">
+                            <div class="number text-success" th:text="${jobCount}">0</div>
+                            <div class="label">招聘岗位</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card card">
+                        <div class="card-body">
+                            <div class="number text-info" th:text="${#lists.size(openJobs)}">0</div>
+                            <div class="label">在招岗位</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5">
+                <h3 class="mb-4"><i class="bi bi-fire text-danger"></i> 热门岗位</h3>
+                <div class="row" th:if="${openJobs != null and !openJobs.isEmpty()}">
+                    <div class="col-md-4 mb-4" th:each="job : ${openJobs}">
+                        <div class="card job-card h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="company-logo me-3" th:text="${job.company.name.substring(0,1)}">B</div>
+                                    <div>
+                                        <h5 class="card-title mb-0" th:text="${job.title}">岗位名称</h5>
+                                        <small class="text-muted" th:text="${job.company.name}">公司名称</small>
+                                    </div>
+                                </div>
+                                <p class="card-text">
+                                    <span class="badge bg-info me-1" th:text="${job.location}">地点</span>
+                                    <span class="badge bg-secondary" th:text="${job.education}">学历</span>
+                                </p>
+                                <p class="salary" th:if="${job.salaryMin != null}">
+                                    <span th:text="${job.salaryMin}">0</span> - <span th:text="${job.salaryMax}">0</span> 元/月
+                                </p>
+                                <a th:href="@{/jobs/{id}(id=${job.id})}" class="btn btn-outline-primary btn-sm">查看详情</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="empty-state" th:if="${openJobs == null or openJobs.isEmpty()}">
+                    <i class="bi bi-inbox"></i>
+                    <p>暂无在招岗位</p>
+                </div>
+            </div>
+
+            <div class="mt-5 mb-5">
+                <h3 class="mb-4"><i class="bi bi-info-circle text-primary"></i> 招聘流程</h3>
+                <div class="row text-center">
+                    <div class="col-md-3 mb-3">
+                        <div class="card p-4">
+                            <i class="bi bi-file-earmark-text fs-1 text-primary"></i>
+                            <h5 class="mt-3">投递简历</h5>
+                            <small class="text-muted">选择心仪岗位投递</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card p-4">
+                            <i class="bi bi-chat-dots fs-1 text-success"></i>
+                            <h5 class="mt-3">面试评估</h5>
+                            <small class="text-muted">HR安排面试评估</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card p-4">
+                            <i class="bi bi-envelope-check fs-1 text-warning"></i>
+                            <h5 class="mt-3">发放Offer</h5>
+                            <small class="text-muted">通过后发放Offer</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card p-4">
+                            <i class="bi bi-emoji-smile fs-1 text-danger"></i>
+                            <h5 class="mt-3">成功入职</h5>
+                            <small class="text-muted">开启职业新篇章</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </th:block>
+    <footer th:replace="~{layout :: footer}"></footer>
+    <script th:replace="~{layout :: scripts}"></script>
+</body>
+</html>

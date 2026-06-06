@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}">
+    <title th:text="${jobId != null} ? '编辑岗位' : '发布岗位'">发布岗位</title>
+</head>
+<body>
+    <nav th:replace="~{layout :: nav}"></nav>
+    <th:block th:fragment="content">
+        <div class="container mt-4">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="mb-0"><i class="bi bi-plus-circle"></i> <span th:text="${jobId != null} ? '编辑岗位' : '发布岗位'">发布岗位</span></h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <form th:action="${jobId != null} ? @{/jobs/{id}(id=${jobId})} : @{/jobs}" th:object="${jobDTO}" method="post">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">岗位名称 <span class="text-danger">*</span></label>
+                                        <input type="text" th:field="*{title}" class="form-control" required>
+                                        <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="text-danger small"></div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">所属公司 <span class="text-danger">*</span></label>
+                                        <select th:field="*{companyId}" class="form-select" required>
+                                            <option value="">请选择公司</option>
+                                            <option th:each="c : ${companies}" th:value="${c.id}" th:text="${c.name}">公司</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">部门</label>
+                                        <input type="text" th:field="*{department}" class="form-control">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">岗位类别</label>
+                                        <select th:field="*{category}" class="form-select">
+                                            <option value="">请选择</option>
+                                            <option value="技术研发">技术研发</option>
+                                            <option value="人工智能">人工智能</option>
+                                            <option value="产品运营">产品运营</option>
+                                            <option value="市场营销">市场营销</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">工作地点</label>
+                                        <input type="text" th:field="*{location}" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">最低薪资</label>
+                                        <input type="number" th:field="*{salaryMin}" class="form-control" step="0.01">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">最高薪资</label>
+                                        <input type="number" th:field="*{salaryMax}" class="form-control" step="0.01">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">招聘人数</label>
+                                        <input type="number" th:field="*{headcount}" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">学历要求</label>
+                                        <select th:field="*{education}" class="form-select">
+                                            <option value="">请选择</option>
+                                            <option value="本科及以上">本科及以上</option>
+                                            <option value="硕士及以上">硕士及以上</option>
+                                            <option value="博士">博士</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">发布日期</label>
+                                        <input type="date" th:field="*{publishDate}" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">岗位描述</label>
+                                    <textarea th:field="*{description}" class="form-control" rows="4"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">岗位要求</label>
+                                    <textarea th:field="*{requirement}" class="form-control" rows="4"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> 提交</button>
+                                <a href="/jobs" class="btn btn-outline-secondary ms-2">取消</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </th:block>
+    <footer th:replace="~{layout :: footer}"></footer>
+    <script th:replace="~{layout :: scripts}"></script>
+</body>
+</html>

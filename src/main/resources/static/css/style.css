@@ -1,0 +1,22 @@
+body { background: #f5f7fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+.navbar-brand { font-weight: 700; letter-spacing: 1px; }
+.hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 60px 0; }
+.hero h1 { font-weight: 700; }
+.card { border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); transition: transform 0.2s; }
+.card:hover { transform: translateY(-4px); }
+.card-header { border-radius: 12px 12px 0 0 !important; font-weight: 600; }
+.btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); border: none; }
+.btn-primary:hover { opacity: 0.9; }
+.badge-status { font-size: 0.85rem; padding: 5px 12px; border-radius: 20px; }
+.stat-card { text-align: center; padding: 30px; }
+.stat-card .number { font-size: 2.5rem; font-weight: 700; }
+.stat-card .label { font-size: 0.9rem; color: #6c757d; }
+.footer { background: #2d3436; color: #b2bec3; padding: 20px 0; margin-top: 60px; }
+.job-card { margin-bottom: 20px; }
+.job-card .company-logo { width: 60px; height: 60px; border-radius: 12px; background: #667eea; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; }
+.salary { color: #e74c3c; font-weight: 600; }
+.table th { border-top: none; font-weight: 600; color: #495057; }
+.empty-state { text-align: center; padding: 60px 0; color: #adb5bd; }
+.empty-state i { font-size: 4rem; margin-bottom: 20px; }
+.alert-flash { animation: fadeIn 0.5s; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }

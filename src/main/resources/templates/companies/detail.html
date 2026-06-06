@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head}">
+    <title th:text="${company.name}">公司详情</title>
+</head>
+<body>
+    <nav th:replace="~{layout :: nav}"></nav>
+    <th:block th:fragment="content">
+        <div class="container mt-4">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="company-logo mx-auto mb-3" style="width:100px;height:100px;font-size:2.5rem;" th:text="${company.name.substring(0,1)}">B</div>
+                            <h4 th:text="${company.name}">公司名称</h4>
+                            <p class="text-muted" th:text="${company.industry}">行业</p>
+                            <hr>
+                            <p class="mb-1"><strong>规模：</strong><span th:text="${company.scale}">-</span></p>
+                            <p class="mb-1"><strong>地址：</strong><span th:text="${company.address}">-</span></p>
+                            <p class="mb-1"><strong>电话：</strong><span th:text="${company.contactPhone}">-</span></p>
+                            <p class="mb-1"><strong>邮箱：</strong><span th:text="${company.contactEmail}">-</span></p>
+                            <a sec:authorize="hasAnyRole('HR','ADMIN')" th:href="@{/companies/edit/{id}(id=${company.id})}" class="btn btn-outline-primary btn-sm mt-3">编辑信息</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="card mb-4">
+                        <div class="card-header"><strong>公司简介</strong></div>
+                        <div class="card-body">
+                            <p style="white-space:pre-wrap;" th:text="${company.description}">描述</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><strong><i class="bi bi-briefcase"></i> 在招岗位</strong></div>
+                        <div class="card-body">
+                            <div th:if="${jobs != null and !jobs.isEmpty()}">
+                                <div class="border-bottom pb-3 mb-3" th:each="job : ${jobs}">
+                                    <h5><a th:href="@{/jobs/{id}(id=${job.id})}" th:text="${job.title}">岗位</a></h5>
+                                    <span class="badge bg-info me-1" th:text="${job.location}">地点</span>
+                                    <span class="badge bg-secondary" th:text="${job.education}">学历</span>
+                                    <span class="salary ms-2" th:if="${job.salaryMin != null}" th:text="${job.salaryMin + ' - ' + job.salaryMax + ' 元/月'}">薪资</span>
+                                </div>
+                            </div>
+                            <div th:if="${jobs == null or jobs.isEmpty()}" class="text-muted">暂无在招岗位</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </th:block>
+    <footer th:replace="~{layout :: footer}"></footer>
+    <script th:replace="~{layout :: scripts}"></script>
+</body>
+</html>
